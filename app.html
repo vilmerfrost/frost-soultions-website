@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frost Solutions | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Ice Sheet Navigation -->
+        <nav class="ice-sheet-nav glass-panel">
+            <div class="brand">
+                <div class="logo-icon">❄️</div>
+                <h1>Frost</h1>
+            </div>
+            <ul class="nav-links">
+                <li class="active">
+                    <span class="icon">📊</span>
+                    <span class="label">Dashboard</span>
+                </li>
+                <li>
+                    <span class="icon">⏱️</span>
+                    <span class="label">Tidrapportering</span>
+                </li>
+                <li>
+                    <span class="icon">🏗️</span>
+                    <span class="label">Projekt</span>
+                </li>
+                <li>
+                    <span class="icon">📄</span>
+                    <span class="label">Fakturor</span>
+                </li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar">VF</div>
+                <div class="user-info">
+                    <span class="name">Vilmer Frost</span>
+                    <span class="role">Admin</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Cryo-Chamber Dashboard -->
+        <main class="cryo-chamber">
+            <header class="top-bar glass-panel">
+                <h2>Översikt</h2>
+                <div class="date-display">2025-11-19</div>
+            </header>
+
+            <section class="hero-stats">
+                <div class="stat-card glass-panel">
+                    <h3>Revenue this Month</h3>
+                    <div class="value glow-green" id="revenue-display">450,000 SEK</div>
+                </div>
+                <div class="stat-card glass-panel">
+                    <h3>Active Projects</h3>
+                    <div class="value glow-white">12</div>
+                </div>
+                <div class="stat-card glass-panel">
+                    <h3>Hours Logged</h3>
+                    <div class="value glow-cyan">142h</div>
+                </div>
+            </section>
+
+            <section class="interactive-widget glass-panel">
+                <h3>Profit Simulator</h3>
+                <p>Adjust efficiency to see potential savings</p>
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="frost-slider" id="profit-slider">
+                    <div class="slider-value">Efficiency: <span id="efficiency-value">50</span>%</div>
+                </div>
+            </section>
+
+            <!-- Permafrost Invoice List -->
+            <section class="invoice-section glass-panel">
+                <h3>Senaste Fakturor</h3>
+                <div class="table-container">
+                    <table class="frost-table">
+                        <thead>
+                            <tr>
+                                <th>Faktura #</th>
+                                <th>Kund</th>
+                                <th>Belopp</th>
+                                <th>Datum</th>
+                                <th>Status</th>
+                                <th>Åtgärd</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoice-list">
+                            <!-- Invoices will be populated here or hardcoded for prototype -->
+                            <tr class="invoice-row pending">
+                                <td>INV-2025-001</td>
+                                <td>Byggmax AB</td>
+                                <td>45,000 SEK</td>
+                                <td>2025-11-15</td>
+                                <td><span class="status-badge pending">Pending</span></td>
+                                <td><button class="freeze-btn" onclick="freezeInvoice(this)">❄️ Freeze</button></td>
+                            </tr>
+                            <tr class="invoice-row pending">
+                                <td>INV-2025-002</td>
+                                <td>Skanska</td>
+                                <td>120,000 SEK</td>
+                                <td>2025-11-18</td>
+                                <td><span class="status-badge pending">Pending</span></td>
+                                <td><button class="freeze-btn" onclick="freezeInvoice(this)">❄️ Freeze</button></td>
+                            </tr>
+                             <tr class="invoice-row paid">
+                                <td>INV-2025-000</td>
+                                <td>NCC</td>
+                                <td>85,000 SEK</td>
+                                <td>2025-11-10</td>
+                                <td><span class="status-badge paid">Frozen (Paid)</span></td>
+                                <td><button class="freeze-btn" disabled>❄️ Frozen</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
